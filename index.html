@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freundschaft, Liebe, Sexualität – 5./6. Klasse</title>
+<style>
+:root {
+  --c1:#2a7c6f;--c1l:#e1f5ee;--c1m:#5dcaa5;
+  --c2:#3b5fa0;--c2l:#e6f1fb;--c2m:#85b7eb;
+  --c3:#c0543a;--c3l:#faece7;--c3m:#f0997b;
+  --c4:#7c4dab;--c4l:#eeedfe;--c4m:#afa9ec;
+  --c5:#b07b1a;--c5l:#faeeda;--c5m:#ef9f27;
+  --bg:#f5f7f4;--card:#fff;--text:#1a2a1a;
+  --text2:#4a5a4a;--border:#cdd9cd;
+  --radius:14px;--shadow:0 2px 14px rgba(0,0,0,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* NAV */
+nav{background:var(--c1);color:#fff;padding:0 1.5rem;display:flex;align-items:center;gap:1rem;height:58px;position:sticky;top:0;z-index:200;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.logo{font-size:1.05rem;font-weight:700;line-height:1.3}.logo small{opacity:.65;font-weight:400;font-size:.76rem;display:block}
+.spacer{flex:1}
+.nav-tabs{display:flex;gap:3px}
+.ntab{padding:6px 13px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.75);transition:all .15s;border:1.5px solid transparent}
+.ntab:hover{background:rgba(255,255,255,.15);color:#fff}
+.ntab.active{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.3)}
+.mobile-menu-btn{display:none;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;padding:4px 8px}
+
+/* LAYOUT */
+.layout{display:flex;height:calc(100vh - 58px)}
+.sidebar{width:230px;background:var(--card);border-right:1px solid var(--border);padding:.75rem 0;overflow-y:auto;flex-shrink:0;transition:transform .25s}
+.main{flex:1;overflow-y:auto;padding:1.75rem}
+
+/* SIDEBAR */
+.sec-lbl{padding:.5rem 1rem .2rem;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text2)}
+.sitem{display:flex;align-items:center;gap:9px;padding:9px 1rem;cursor:pointer;font-size:.86rem;border-left:3px solid transparent;transition:all .15s;color:var(--text)}
+.sitem:hover{background:var(--bg)}
+.sitem.active{background:var(--c1l);border-left-color:var(--c1);color:var(--c1);font-weight:600}
+.sicon{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.sprog{font-size:.67rem;color:var(--text2);margin-left:auto;background:var(--bg);padding:2px 6px;border-radius:10px}
+.sprog.done{background:var(--c1l);color:var(--c1)}
+
+/* PAGES */
+.page{display:none}.page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.page.on{animation:fadeUp .2s ease}
+
+/* TYPOGRAPHY */
+.ph{margin-bottom:1.5rem}
+.ph h1{font-size:1.6rem;font-weight:800;letter-spacing:-.5px}
+.ph p{color:var(--text2);font-size:.92rem;margin-top:.3rem}
+
+/* CARDS */
+.card{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:1.25rem 1.5rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.card h2{font-size:1.1rem;font-weight:700;margin-bottom:.75rem}
+.card h3{font-size:.95rem;font-weight:700;margin-bottom:.4rem}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem}
+
+/* TOPIC CARDS (home) */
+.tcard{border-radius:var(--radius);padding:1.4rem;cursor:pointer;transition:transform .18s,box-shadow .18s;border:2px solid transparent;position:relative;overflow:hidden}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.tcard .tnum{position:absolute;top:.75rem;right:1rem;font-size:2rem;opacity:.15;font-weight:900}
+.tcard h3{font-size:1.05rem;font-weight:700;margin:.5rem 0 .35rem}
+.tcard p{font-size:.82rem;line-height:1.5;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:.65rem}
+.chip{background:rgba(0,0,0,.09);border-radius:20px;padding:2px 9px;font-size:.69rem;font-weight:600}
+
+/* INFO BOXES */
+.ibox{border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.85rem;border-left:4px solid}
+.ibox.g{background:var(--c1l);border-color:var(--c1)}.ibox.b{background:var(--c2l);border-color:var(--c2)}.ibox.o{background:var(--c5l);border-color:var(--c5)}.ibox.p{background:var(--c4l);border-color:var(--c4)}
+.ibox h4{font-size:.82rem;font-weight:700;margin-bottom:.25rem}
+.ibox p,.ibox li{font-size:.82rem;line-height:1.6}.ibox ul{padding-left:1.1rem}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-size:.87rem;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-p{background:var(--c1);color:#fff}.btn-p:hover{background:#1e6057;transform:translateY(-1px)}
+.btn-s{background:var(--bg);color:var(--text);border:1px solid var(--border)}.btn-s:hover{background:var(--border)}
+.btn-sm{padding:6px 13px;font-size:.79rem}
+.brow{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:.85rem}
+
+/* TABS */
+.tabs{display:flex;gap:3px;margin-bottom:1.3rem;background:var(--bg);padding:4px;border-radius:10px}
+.tab{flex:1;padding:8px 6px;text-align:center;border-radius:7px;cursor:pointer;font-size:.81rem;font-weight:600;transition:all .15s;color:var(--text2)}
+.tab.active{background:var(--card);color:var(--c1);box-shadow:0 1px 5px rgba(0,0,0,.09)}
+
+/* CONTENT SECTIONS */
+.csec{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:1.4rem;margin-bottom:1rem}
+.csec h2{font-size:1.12rem;font-weight:700;margin-bottom:.85rem;padding-bottom:.5rem;border-bottom:2px solid var(--bg)}
+.csec h3{font-size:.92rem;font-weight:700;margin:.9rem 0 .35rem;color:var(--c1)}
+.csec p{font-size:.86rem;line-height:1.65;color:var(--text2);margin-bottom:.45rem}
+
+/* VOCAB GRID */
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.65rem;margin-top:.5rem}
+.vi{background:var(--bg);border-radius:9px;padding:9px 13px;border:1px solid var(--border)}
+.vi .vt{font-weight:700;font-size:.87rem;color:var(--c1)}.vi .vd{font-size:.79rem;color:var(--text2);margin-top:2px;line-height:1.4}
+
+/* EXERCISE CARDS */
+.exc{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:1.4rem;margin-bottom:1rem;transition:box-shadow .15s}
+.exc:hover{box-shadow:0 4px 18px rgba(0,0,0,.09)}
+.exh{display:flex;align-items:center;gap:9px;margin-bottom:.85rem;flex-wrap:wrap}
+.exbadge{font-size:.69rem;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px;flex-shrink:0}
+.exnum{font-size:.75rem;color:var(--text2);margin-left:auto}
+.exc h3{font-size:.94rem;font-weight:700}
+.exq{font-size:.91rem;line-height:1.65;margin-bottom:.85rem;color:var(--text)}
+
+/* MC */
+.mcos{display:flex;flex-direction:column;gap:7px;margin-bottom:.85rem}
+.mco{display:flex;align-items:center;gap:9px;padding:10px 13px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;font-size:.87rem;transition:all .15s;background:var(--bg)}
+.mco:hover{border-color:var(--c1);background:var(--c1l)}
+.mco.sel{border-color:var(--c2);background:var(--c2l)}
+.mco.ok{border-color:var(--c1);background:var(--c1l);color:var(--c1);font-weight:600}
+.mco.bad{border-color:var(--c3);background:var(--c3l);color:var(--c3)}
+.olet{width:27px;height:27px;border-radius:50%;background:rgba(0,0,0,.09);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.74rem;flex-shrink:0}
+
+/* TF */
+.tfrow{display:flex;gap:10px;margin-bottom:.85rem}
+.tfb{flex:1;padding:12px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;font-size:.92rem;font-weight:600;text-align:center;background:var(--bg);transition:all .15s}
+.tfb:hover{border-color:var(--c1);background:var(--c1l)}
+.tfb.sel{border-color:var(--c2);background:var(--c2l)}
+.tfb.ok{border-color:var(--c1);background:var(--c1l);color:var(--c1)}
+.tfb.bad{border-color:var(--c3);background:var(--c3l);color:var(--c3)}
+
+/* FILL */
+.fill-t{font-size:.91rem;line-height:2.4}
+.binp{display:inline-block;border:none;border-bottom:2.5px solid var(--c1);background:transparent;font-size:.91rem;padding:0 4px;min-width:90px;color:var(--text);outline:none;transition:border-color .15s}
+.binp:focus{border-color:var(--c4)}
+.binp.ok{border-color:var(--c1);color:var(--c1)}.binp.bad{border-color:var(--c3);color:var(--c3)}
+
+/* MATCH */
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.85rem}
+.mi{padding:9px 13px;border-radius:8px;border:1.5px solid var(--border);font-size:.84rem;cursor:pointer;background:var(--bg);transition:all .15s;line-height:1.4}
+.mi:hover{border-color:var(--c1);background:var(--c1l)}
+.mi.sel{border-color:var(--c4);background:var(--c4l);font-weight:600}
+.mi.done{border-color:var(--c1);background:var(--c1l);color:var(--c1);cursor:default}
+.mi.wrong{border-color:var(--c3);background:var(--c3l)}
+
+/* DND */
+.dz{min-height:52px;border:2px dashed var(--border);border-radius:9px;padding:7px;display:flex;flex-wrap:wrap;gap:5px;transition:all .15s}
+.dz.over{border-color:var(--c1);background:var(--c1l)}
+.dchip{padding:5px 12px;border-radius:20px;background:var(--c2l);border:1px solid var(--c2m);font-size:.81rem;cursor:grab;user-select:none;transition:all .15s}
+.dchip:active{opacity:.6;cursor:grabbing}
+.dzlbl{font-size:.75rem;font-weight:700;color:var(--text2);margin-top:.5rem;margin-bottom:2px}
+
+/* FEEDBACK */
+.fb{padding:10px 14px;border-radius:9px;font-size:.85rem;margin-top:.6rem;line-height:1.55;font-weight:500}
+.fb.ok{background:var(--c1l);color:var(--c1);border:1px solid var(--c1m)}
+.fb.bad{background:var(--c3l);color:var(--c3);border:1px solid var(--c3m)}
+
+/* PROGRESS */
+.pbar-w{background:var(--border);border-radius:10px;height:8px;overflow:hidden;margin:.3rem 0}
+.pbar{height:100%;background:var(--c1);border-radius:10px;transition:width .45s ease}
+
+/* STAT CARD */
+.dstat{background:var(--card);border-radius:var(--radius);border:1px solid var(--border);padding:1.1rem;text-align:center;box-shadow:var(--shadow)}
+.dstat .bn{font-size:2rem;font-weight:800;line-height:1}
+.dstat .dl{font-size:.76rem;color:var(--text2);margin-top:4px}
+
+/* LZK */
+.lzrow{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.lzrow:last-child{border-bottom:none}
+.lzck{width:22px;height:22px;border-radius:5px;border:2px solid var(--border);flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .15s;margin-top:1px}
+.lzck.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.lztxt{font-size:.85rem;line-height:1.5}
+
+/* SCORE BANNER */
+.score-banner{border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.score-circle{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;flex-shrink:0}
+
+/* NOTIFICATION */
+.notif{position:fixed;bottom:20px;right:20px;background:var(--c1);color:#fff;padding:11px 18px;border-radius:10px;font-size:.87rem;font-weight:600;box-shadow:0 4px 18px rgba(0,0,0,.22);z-index:9999;animation:slideUp .28s ease;pointer-events:none}
+@keyframes slideUp{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* PROGRESS PAGE TABLE */
+.ptbl{width:100%;border-collapse:collapse;font-size:.84rem}
+.ptbl th{background:var(--bg);padding:7px 10px;text-align:left;font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text2)}
+.ptbl td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+.ptbl tr:last-child td{border-bottom:none}
+
+/* MOBILE */
+@media(max-width:700px){
+  .sidebar{position:fixed;left:0;top:58px;height:calc(100vh - 58px);z-index:150;transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0);box-shadow:4px 0 20px rgba(0,0,0,.15)}
+  .mobile-menu-btn{display:block}
+  .main{padding:1rem}
+  .nav-tabs{display:none}
+  .match-wrap{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+  <div class="logo">Freundschaft, Liebe, Sexualität <small>Lernplattform 5./6. Klasse</small></div>
+  <div class="spacer"></div>
+  <div class="nav-tabs">
+    <div class="ntab active" onclick="goPage('home')">🏠 Start</div>
+    <div class="ntab" onclick="goPage('ex')">✏️ Übungen</div>
+    <div class="ntab" onclick="goPage('lzk')">📋 LZK-Vorbereitung</div>
+    <div class="ntab" onclick="goPage('prog')">📊 Fortschritt</div>
+  </div>
+</nav>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sec-lbl">Kapitel</div>
+  <div class="sitem" id="si-home" onclick="goPage('home')"><span class="sicon" style="background:#e1f5ee">🏠</span>Übersicht</div>
+  <div class="sitem" id="si-fa" onclick="goPage('fa')"><span class="sicon" style="background:#e6f1fb">💙</span>Freundschaft &amp; Liebe<span class="sprog" id="sp-A">–</span></div>
+  <div class="sitem" id="si-pub" onclick="goPage('pub')"><span class="sicon" style="background:#faeeda">🌱</span>Pubertät<span class="sprog" id="sp-B">–</span></div>
+  <div class="sitem" id="si-sex" onclick="goPage('sex')"><span class="sicon" style="background:#eeedfe">💜</span>Sexualität<span class="sprog" id="sp-C">–</span></div>
+  <div class="sitem" id="si-nl" onclick="goPage('nl')"><span class="sicon" style="background:#faece7">🌟</span>Neues Leben<span class="sprog" id="sp-D">–</span></div>
+  <div class="sec-lbl" style="margin-top:.4rem">Üben &amp; Vorbereiten</div>
+  <div class="sitem" id="si-ex" onclick="goPage('ex')"><span class="sicon" style="background:#e1f5ee">✏️</span>Alle Übungen</div>
+  <div class="sitem" id="si-lzk" onclick="goPage('lzk')"><span class="sicon" style="background:#faeeda">📋</span>LZK-Vorbereitung</div>
+  <div class="sitem" id="si-prog" onclick="goPage('prog')"><span class="sicon" style="background:#eeedfe">📊</span>Mein Fortschritt</div>
+</aside>
+
+<main class="main" id="main" onclick="closeSidebarIfMobile()">
+
+<!-- ══ HOME ═══════════════════════════════════════════ -->
+<div class="page on" id="page-home">
+  <div class="ph">
+    <h1>Willkommen! 👋</h1>
+    <p>Wähle ein Thema zum Lernen oder starte direkt eine Übung.</p>
+  </div>
+
+  <div class="g2" style="margin-bottom:1.25rem">
+    <div class="tcard" style="background:linear-gradient(135deg,#deeefb,#b5d4f4);border-color:#85b7eb" onclick="goPage('fa')">
+      <div class="tnum">A</div>
+      <div style="font-size:2rem">💙</div>
+      <h3>Freundschaft &amp; Liebe</h3>
+      <p>Identität, Rollen, Klischees, Liebeskummer</p>
+      <div class="chips"><span class="chip">Identität</span><span class="chip">Liebe</span><span class="chip">Klischees</span><span class="chip">Liebeskummer</span></div>
+    </div>
+    <div class="tcard" style="background:linear-gradient(135deg,#fdf0db,#fac775);border-color:#ef9f27" onclick="goPage('pub')">
+      <div class="tnum">B</div>
+      <div style="font-size:2rem">🌱</div>
+      <h3>Pubertät</h3>
+      <p>Körperveränderungen, Hormone, Hygiene, Organe</p>
+      <div class="chips"><span class="chip">Hormone</span><span class="chip">Körper</span><span class="chip">Hygiene</span><span class="chip">Organe</span></div>
+    </div>
+    <div class="tcard" style="background:linear-gradient(135deg,#ece9fe,#cecbf6);border-color:#afa9ec" onclick="goPage('sex')">
+      <div class="tnum">C</div>
+      <div style="font-size:2rem">💜</div>
+      <h3>Sexualität</h3>
+      <p>Zärtlichkeit, Grenzen, Verhütung, Schutz</p>
+      <div class="chips"><span class="chip">Grenzen</span><span class="chip">Verhütung</span><span class="chip">Schutz</span></div>
+    </div>
+    <div class="tcard" style="background:linear-gradient(135deg,#fdeee8,#f5c4b3);border-color:#f0997b" onclick="goPage('nl')">
+      <div class="tnum">D</div>
+      <div style="font-size:2rem">🌟</div>
+      <h3>Neues Leben</h3>
+      <p>Befruchtung, Schwangerschaft, Geburt</p>
+      <div class="chips"><span class="chip">Embryo</span><span class="chip">Schwangerschaft</span><span class="chip">Geburt</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 Dein Fortschritt</h2>
+    <div id="home-prog-area">
+      <p style="font-size:.87rem;color:var(--text2)">Löse Übungen, um deinen Fortschritt zu sehen.</p>
+    </div>
+  </div>
+
+  <div class="g3" style="margin-top:1rem">
+    <div class="card" style="cursor:pointer;transition:transform .15s" onclick="goPage('ex')" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.4rem">✏️</div>
+      <h3>Übungen starten</h3>
+      <p style="font-size:.83rem;color:var(--text2);line-height:1.5">Multiple Choice, Lückentexte, Zuordnungen, Drag &amp; Drop und mehr.</p>
+    </div>
+    <div class="card" style="cursor:pointer;transition:transform .15s" onclick="goPage('lzk')" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.4rem">📋</div>
+      <h3>LZK vorbereiten</h3>
+      <p style="font-size:.83rem;color:var(--text2);line-height:1.5">Hake die Lernziele ab, die du bereits beherrschst.</p>
+    </div>
+    <div class="card" style="cursor:pointer;transition:transform .15s" onclick="goPage('prog')" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      <div style="font-size:1.6rem;margin-bottom:.4rem">🏆</div>
+      <h3>Ergebnisse ansehen</h3>
+      <p style="font-size:.83rem;color:var(--text2);line-height:1.5">Sieh, welche Übungen du richtig und welche du noch geübt hast.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOPIC: FREUNDSCHAFT ════════════════════════════ -->
+<div class="page" id="page-fa">
+  <div class="ph"><h1>💙 Freundschaft &amp; Liebe</h1><p>Kapitel A – Lernmaterial &amp; Übungen</p></div>
+  <div class="tabs" id="tabs-fa">
+    <div class="tab active" onclick="ctab('fa',0)">📖 Lesen</div>
+    <div class="tab" onclick="ctab('fa',1)">📝 Wörter</div>
+    <div class="tab" onclick="ctab('fa',2)">✏️ Übungen</div>
+  </div>
+  <div id="fa-t0">
+    <div class="csec">
+      <h2>Ich bin ich – Identität &amp; Geschlechterrollen</h2>
+      <div class="ibox g"><h4>Was ist Identität?</h4><p>Identität bedeutet zu wissen, wer du bist – deine Stärken, Schwächen, Vorlieben und dein Wesen. Jeder Mensch ist einzigartig und wertvoll.</p></div>
+      <h3>Rollen und Klischees</h3>
+      <p>Klischees sind vereinfachte, oft falsche Vorstellungen davon, wie Mädchen oder Knaben sein «müssen». Diese Bilder kommen aus der Gesellschaft – aus Filmen, Werbung und Traditionen.</p>
+      <div class="ibox b"><h4>Typische (falsche) Klischees</h4><ul><li>Knaben sind laut, stark und frech</li><li>Mädchen sind ruhig, brav und eitel</li><li>Knaben weinen nicht</li><li>Mädchen mögen keine Technik oder Sport</li></ul></div>
+      <p>Viele Klischees stimmen nicht! Jeder Mensch darf so sein, wie er ist – unabhängig vom Geschlecht. Es gibt «typisch männliche» Knaben und Mädchen, aber auch viele, die diese Bilder nicht erfüllen – und das ist völlig in Ordnung.</p>
+      <h3>Was ist Liebe?</h3>
+      <p>Liebe ist ein starkes Gefühl der Zuneigung und Verbundenheit. Es gibt viele Formen: Elternliebe, Geschwisterliebe, Freundesliebe und romantische Liebe.</p>
+      <p>Verliebtsein fühlt sich oft wie «Schmetterlinge im Bauch» an – man denkt viel an die andere Person, möchte Zeit mit ihr verbringen und fühlt sich glücklich bei ihr.</p>
+      <h3>Freundschaft vs. Liebe</h3>
+      <p>Freundschaft ist eine enge, vertrauensvolle Beziehung. Liebe (in einer Beziehung) beinhaltet oft zusätzlich körperliche Anziehung und romantische Gefühle. Die Grenzen können fliessend sein.</p>
+      <h3>Liebeskummer</h3>
+      <p>Liebeskummer entsteht durch Trennung oder Zurückweisung. Das Gefühl kann sehr stark sein – fast wie körperlicher Schmerz. Es ist normal und geht mit der Zeit vorbei.</p>
+      <div class="ibox o"><h4>💡 Tipps bei Liebeskummer</h4><ul><li>Mit einer Vertrauensperson sprechen</li><li>Gefühle in einem Tagebuch aufschreiben</li><li>Sport treiben oder kreativ sein</li><li>Telefon 147 – rund um die Uhr, kostenlos und anonym</li></ul></div>
+    </div>
+    <div class="brow"><button class="btn btn-p" onclick="ctab('fa',2)">Zu den Übungen →</button></div>
+  </div>
+  <div id="fa-t1" style="display:none">
+    <div class="csec"><h2>Wichtige Begriffe – Kapitel A</h2>
+    <div class="vg">
+      <div class="vi"><div class="vt">Identität</div><div class="vd">Wer ich bin – meine Persönlichkeit, Einzigartigkeit und Werte</div></div>
+      <div class="vi"><div class="vt">Klischee</div><div class="vd">Vereinfachte, oft falsche Vorstellung über eine Gruppe von Menschen</div></div>
+      <div class="vi"><div class="vt">Verliebtsein</div><div class="vd">Starkes, oft kurzfristiges Gefühl der Zuneigung zu einer anderen Person</div></div>
+      <div class="vi"><div class="vt">Liebe</div><div class="vd">Tiefes Gefühl der Verbundenheit, Zuneigung und Fürsorge</div></div>
+      <div class="vi"><div class="vt">Liebeskummer</div><div class="vd">Emotionaler Schmerz durch Trennung oder Zurückweisung</div></div>
+      <div class="vi"><div class="vt">Eifersucht</div><div class="vd">Angst, jemanden Wichtiges zu verlieren oder nicht genug zu sein</div></div>
+      <div class="vi"><div class="vt">Freundschaft</div><div class="vd">Enge, vertrauensvolle und gleichwertige Beziehung zwischen Menschen</div></div>
+      <div class="vi"><div class="vt">Horoskop</div><div class="vd">Voraussage basierend auf Sternzeichen – wissenschaftlich nicht belegt</div></div>
+    </div></div>
+  </div>
+  <div id="fa-t2" style="display:none"><div id="ex-area-A"></div><div class="brow"><button class="btn btn-s btn-sm" onclick="ctab('fa',0)">← Zurück zum Lesen</button></div></div>
+</div>
+
+<!-- ══ TOPIC: PUBERTÄT ════════════════════════════════ -->
+<div class="page" id="page-pub">
+  <div class="ph"><h1>🌱 Pubertät</h1><p>Kapitel B – Lernmaterial &amp; Übungen</p></div>
+  <div class="tabs" id="tabs-pub">
+    <div class="tab active" onclick="ctab('pub',0)">📖 Lesen</div>
+    <div class="tab" onclick="ctab('pub',1)">📝 Wörter</div>
+    <div class="tab" onclick="ctab('pub',2)">✏️ Übungen</div>
+  </div>
+  <div id="pub-t0">
+    <div class="csec">
+      <h2>Was ist Pubertät?</h2>
+      <div class="ibox g"><h4>Definition</h4><p>Das Wort Pubertät kommt vom lateinischen <em>pubertas</em> und bedeutet «ausgewachsen sein». In der Pubertät verändert sich der Körper grundlegend – das Mädchen wird zur Frau, der Knabe wird zum Mann. Sie beginnt bei Mädchen etwa mit 9–11 Jahren, bei Jungen mit 10–12 Jahren.</p></div>
+      <h3>Hormone – die Antreiber der Pubertät</h3>
+      <p>In der Pubertät werden vermehrt Hormone produziert. Hormone sind chemische Botenstoffe, die im Blut von ihrem Herstellungsort zu den Wirkungsorten transportiert werden. Sie steuern Wachstum, Stoffwechsel und die Sexualentwicklung.</p>
+      <div class="ibox b"><h4>Die wichtigsten Geschlechtshormone</h4><ul><li><strong>Östrogen</strong> – das weibliche Hormon (produziert in den Eierstöcken)</li><li><strong>Testosteron</strong> – das männliche Hormon (produziert in den Hoden)</li><li>Beide Hormone kommen in kleinen Mengen bei beiden Geschlechtern vor</li></ul></div>
+      <h3>Körperliche Veränderungen bei Mädchen</h3>
+      <p>Brüste wachsen · Hüften werden breiter · Schamhaare und Achselhaare wachsen · Menstruation beginnt · Haut und Haare werden fettiger · Wachstumsschub · Körpergeruch nimmt zu</p>
+      <h3>Körperliche Veränderungen bei Jungen</h3>
+      <p>Hoden und Penis werden grösser · Stimmbruch (Stimme wird tiefer) · Bartwuchs · Scham- und Achselhaare wachsen · Erste Samenergüsse (Pollutionen) · Muskelaufbau · Wachstumsschub</p>
+      <h3>Veränderungen bei beiden Geschlechtern</h3>
+      <p>Akne (Pickel) · Verstärkter Körpergeruch durch aktivere Schweissdrüsen · Gefühlsschwankungen («Achterbahn der Gefühle») · Wachsendes Interesse an Romantik und Sexualität · Ablösung von den Eltern, mehr Eigenständigkeit</p>
+      <h3>Die «Achterbahn der Gefühle»</h3>
+      <p>Die Stimmungen wechseln schnell: Im einen Moment lachen, im nächsten weinen, dann wieder wütend sein. Die erhöhte Aktivität der Sexualhormone ist der Hauptgrund. Das ist völlig normal und geht vorbei!</p>
+    </div>
+    <div class="csec">
+      <h2>Weibliche Geschlechtsorgane</h2>
+      <div class="vg">
+        <div class="vi"><div class="vt">Eierstöcke (1)</div><div class="vd">Produzieren Eizellen und das Hormon Östrogen. Je einer links und rechts.</div></div>
+        <div class="vi"><div class="vt">Eileiter (2)</div><div class="vd">Zwei dünne Kanäle, durch die die Eizelle vom Eierstock zur Gebärmutter wandert.</div></div>
+        <div class="vi"><div class="vt">Gebärmutter (3)</div><div class="vd">Starkes, muskulöses Hohlorgan. Hier wächst das ungeborene Kind heran.</div></div>
+        <div class="vi"><div class="vt">Gebärmutterhals (4)</div><div class="vd">Verbindung zwischen Gebärmutter und Scheide.</div></div>
+        <div class="vi"><div class="vt">Vagina/Scheide (5)</div><div class="vd">Muskulöser Schlauch, verbindet Gebärmutter mit dem Äusseren. Hier tritt auch die Menstruation aus.</div></div>
+        <div class="vi"><div class="vt">Klitoris (7)</div><div class="vd">Sehr empfindliches weibliches Organ, stark mit Nerven versorgt.</div></div>
+      </div>
+      <h3>Der Zyklus und die Menstruation</h3>
+      <p>Der weibliche Zyklus dauert üblicherweise <strong>21–35 Tage</strong>. Beim Eisprung verlässt eine reife Eizelle den Eierstock und wandert durch den Eileiter. Wird sie nicht befruchtet, stirbt sie ab. Die Gebärmutterschleimhaut wird mit Blut abgestossen – das ist die Menstruation (Periode), die ca. 3–7 Tage dauert.</p>
+    </div>
+    <div class="csec">
+      <h2>Männliche Geschlechtsorgane</h2>
+      <div class="vg">
+        <div class="vi"><div class="vt">Hoden (1)</div><div class="vd">Produzieren Spermien (täglich Millionen!) und das Hormon Testosteron.</div></div>
+        <div class="vi"><div class="vt">Samenleiter (2)</div><div class="vd">Kanäle, die die Spermien vom Hoden zur Harnröhre leiten.</div></div>
+        <div class="vi"><div class="vt">Prostata (3)</div><div class="vd">Drüse, die Flüssigkeit produziert, die die Spermien nährt und transportiert.</div></div>
+        <div class="vi"><div class="vt">Harnröhre (4)</div><div class="vd">Kanal durch den Penis, durch den Urin und Samen nach aussen gelangen.</div></div>
+        <div class="vi"><div class="vt">Penis (5)</div><div class="vd">Äusseres männliches Geschlechtsorgan, kann sich bei Erregung aufrichten (Erektion).</div></div>
+        <div class="vi"><div class="vt">Ejakulation</div><div class="vd">Samenerguss – Spermien werden ausgestossen.</div></div>
+      </div>
+    </div>
+    <div class="csec">
+      <h2>Hygiene in der Pubertät</h2>
+      <div class="ibox g"><h4>Warum ist Hygiene jetzt so wichtig?</h4><p>Die Schweissdrüsen werden in der Pubertät aktiver, besonders unter den Armen und im Intimbereich. Werden Schweiss und Hautbakterien nicht entfernt, entsteht unangenehmer Körpergeruch.</p></div>
+      <p><strong>Tägliches Duschen oder Waschen</strong> · frische Unterwäsche · mildes Deodorant · Zähne 2x täglich putzen · Haare regelmässig waschen · bei Pickeln: nicht ausdrücken, spezielle Pflege verwenden</p>
+    </div>
+    <div class="brow"><button class="btn btn-p" onclick="ctab('pub',2)">Zu den Übungen →</button></div>
+  </div>
+  <div id="pub-t1" style="display:none">
+    <div class="csec"><h2>Wichtige Begriffe – Kapitel B</h2>
+    <div class="vg">
+      <div class="vi"><div class="vt">Pubertät</div><div class="vd">Übergang vom Kind zum Erwachsenen, beginnt mit ca. 9–12 Jahren</div></div>
+      <div class="vi"><div class="vt">Hormone</div><div class="vd">Chemische Botenstoffe des Körpers, steuern Entwicklung</div></div>
+      <div class="vi"><div class="vt">Östrogen</div><div class="vd">Weibliches Geschlechtshormon</div></div>
+      <div class="vi"><div class="vt">Testosteron</div><div class="vd">Männliches Geschlechtshormon</div></div>
+      <div class="vi"><div class="vt">Eisprung</div><div class="vd">Eizelle verlässt den Eierstock, ca. in Zyklusmitte</div></div>
+      <div class="vi"><div class="vt">Menstruation</div><div class="vd">Regelblutung, ca. 3–7 Tage pro Zyklus</div></div>
+      <div class="vi"><div class="vt">Zyklus</div><div class="vd">Wiederkehrender Ablauf, 21–35 Tage</div></div>
+      <div class="vi"><div class="vt">Erektion</div><div class="vd">Versteifung des Penis durch Blutansammlung</div></div>
+      <div class="vi"><div class="vt">Ejakulation</div><div class="vd">Samenerguss</div></div>
+      <div class="vi"><div class="vt">Stimmbruch</div><div class="vd">Stimmveränderung bei Jungen durch Kehlkopfwachstum</div></div>
+      <div class="vi"><div class="vt">Akne</div><div class="vd">Pickel durch erhöhte Talgproduktion</div></div>
+      <div class="vi"><div class="vt">Gebärmutter</div><div class="vd">Muskulöses Hohlorgan, in dem das Kind heranwächst</div></div>
+    </div></div>
+  </div>
+  <div id="pub-t2" style="display:none"><div id="ex-area-B"></div><div class="brow"><button class="btn btn-s btn-sm" onclick="ctab('pub',0)">← Zurück zum Lesen</button></div></div>
+</div>
+
+<!-- ══ TOPIC: SEXUALITÄT ══════════════════════════════ -->
+<div class="page" id="page-sex">
+  <div class="ph"><h1>💜 Sexualität</h1><p>Kapitel C – Lernmaterial &amp; Übungen</p></div>
+  <div class="tabs" id="tabs-sex">
+    <div class="tab active" onclick="ctab('sex',0)">📖 Lesen</div>
+    <div class="tab" onclick="ctab('sex',1)">📝 Wörter</div>
+    <div class="tab" onclick="ctab('sex',2)">✏️ Übungen</div>
+  </div>
+  <div id="sex-t0">
+    <div class="csec">
+      <h2>Was ist Sexualität?</h2>
+      <p>Sexualität ist mehr als Geschlechtsverkehr. Die Grundlage von Sexualität ist das Bedürfnis nach Nähe, der Wunsch nach Körperkontakt und Zärtlichkeit, die Freude am Vertrautsein sowie Erotik und Lust.</p>
+      <div class="ibox g"><h4>Erogene Zonen</h4><p>Körperstellen, die besonders empfindlich auf Berührungen reagieren und angenehme Gefühle erzeugen, nennt man erogene Zonen. Dazu gehören z.B. Lippen, Nacken, Brustwarzen, Hüften. Jeder Mensch erlebt dies anders.</p></div>
+      <h3>Petting</h3>
+      <p>Gegenseitiges Streicheln und Küssen, bei dem es nicht zum Geschlechtsverkehr kommt, nennt man Petting. Auch hier gilt: Beide müssen einverstanden sein und können jederzeit stoppen.</p>
+      <h3>Nein sagen – Grenzen respektieren</h3>
+      <div class="ibox p"><h4>Wichtige Regel</h4><p><strong>Geh nur so weit, wie du magst. Lass dich von niemandem drängen oder überreden. Wo, wie und von wem du dich berühren oder küssen lässt, entscheidest du allein.</strong></p><p style="margin-top:.4rem">Ein «Nein» muss immer respektiert werden – sofort und ohne Diskussion.</p></div>
+      <h3>Verhütung</h3>
+      <p>Verhütungsmittel schützen vor ungewollter Schwangerschaft. Das Kondom schützt zusätzlich vor sexuell übertragbaren Krankheiten (STI).</p>
+      <div class="vg" style="margin-top:.6rem">
+        <div class="vi"><div class="vt">Kondom</div><div class="vd">Vor dem Geschlechtsverkehr auf den erigierten Penis streifen. Schützt auch vor STI. Einziges Verhütungsmittel mit Doppelschutz.</div></div>
+        <div class="vi"><div class="vt">Anti-Baby-Pille</div><div class="vd">Hormontablette, die täglich zur gleichen Zeit eingenommen wird. Verhindert den Eisprung. Schützt nicht vor STI.</div></div>
+        <div class="vi"><div class="vt">Kupferspirale</div><div class="vd">Wird vom Arzt in die Gebärmutter eingesetzt. Langzeitschutz bis 10 Jahre, hormonfrei.</div></div>
+        <div class="vi"><div class="vt">Diaphragma</div><div class="vd">Scheidenpessar, wird vor dem Geschlechtsverkehr eingesetzt. Hormonfrei.</div></div>
+        <div class="vi"><div class="vt">Temperatur-Methode</div><div class="vd">Natürliche Methode – Körpertemperatur messen, um fruchtbare Tage zu bestimmen. Erfordert Disziplin.</div></div>
+        <div class="vi"><div class="vt">Sterilisation</div><div class="vd">Dauerhafter, operativer Eingriff. Irreversibel.</div></div>
+      </div>
+      <h3>Sexuell übertragbare Krankheiten (STI)</h3>
+      <p>Einige Krankheiten werden durch sexuellen Kontakt übertragen: Chlamydien, Gonorrhö (Tripper), Syphilis, HIV/AIDS, Herpes u.a. Das Kondom ist der beste Schutz! Wer unsicher ist, sollte sich beim Arzt testen lassen.</p>
+    </div>
+    <div class="brow"><button class="btn btn-p" onclick="ctab('sex',2)">Zu den Übungen →</button></div>
+  </div>
+  <div id="sex-t1" style="display:none">
+    <div class="csec"><h2>Wichtige Begriffe – Kapitel C</h2>
+    <div class="vg">
+      <div class="vi"><div class="vt">Petting</div><div class="vd">Gegenseitiges Streicheln ohne Geschlechtsverkehr</div></div>
+      <div class="vi"><div class="vt">Erogene Zonen</div><div class="vd">Besonders empfindliche Körperstellen</div></div>
+      <div class="vi"><div class="vt">Orgasmus</div><div class="vd">Höhepunkt sexueller Erregung</div></div>
+      <div class="vi"><div class="vt">Verhütung</div><div class="vd">Schutz vor ungewollter Schwangerschaft</div></div>
+      <div class="vi"><div class="vt">Kondom</div><div class="vd">Schützt auch vor sexuell übertragbaren Krankheiten</div></div>
+      <div class="vi"><div class="vt">STI</div><div class="vd">Sexuell übertragbare Infektionen (z.B. HIV, Chlamydien)</div></div>
+      <div class="vi"><div class="vt">HIV/AIDS</div><div class="vd">Durch HIV-Virus ausgelöste schwere Immunschwächekrankheit</div></div>
+      <div class="vi"><div class="vt">Coitus interruptus</div><div class="vd">Unterbrochener Geschlechtsverkehr – KEIN sicheres Verhütungsmittel!</div></div>
+    </div></div>
+  </div>
+  <div id="sex-t2" style="display:none"><div id="ex-area-C"></div><div class="brow"><button class="btn btn-s btn-sm" onclick="ctab('sex',0)">← Zurück zum Lesen</button></div></div>
+</div>
+
+<!-- ══ TOPIC: NEUES LEBEN ════════════════════════════ -->
+<div class="page" id="page-nl">
+  <div class="ph"><h1>🌟 Neues Leben</h1><p>Kapitel D – Lernmaterial &amp; Übungen</p></div>
+  <div class="tabs" id="tabs-nl">
+    <div class="tab active" onclick="ctab('nl',0)">📖 Lesen</div>
+    <div class="tab" onclick="ctab('nl',1)">📝 Wörter</div>
+    <div class="tab" onclick="ctab('nl',2)">✏️ Übungen</div>
+  </div>
+  <div id="nl-t0">
+    <div class="csec">
+      <h2>Wie entsteht neues Leben?</h2>
+      <div class="ibox g"><h4>Befruchtung</h4><p>Damit ein Kind entstehen kann, braucht es eine weibliche Eizelle und eine männliche Samenzelle (Spermium). Beim Geschlechtsverkehr gelangen viele Millionen Spermien in die Scheide der Frau. Nur wenige schaffen es bis zum Eileiter. Trifft dort ein Spermium auf eine reife Eizelle, können sie verschmelzen – das nennt man Befruchtung.</p></div>
+      <h3>Von der Eizelle zum Kind</h3>
+      <p>Die befruchtete Eizelle (Zygote) teilt sich immer wieder. Nach ca. 5 Tagen nistet sie sich in der Gebärmutter ein. Nun ist die Frau schwanger.</p>
+      <div class="vg" style="margin-top:.6rem">
+        <div class="vi"><div class="vt">Zygote</div><div class="vd">Befruchtete Eizelle, Tag 0–5</div></div>
+        <div class="vi"><div class="vt">Embryo</div><div class="vd">Bis Ende 3. Monat – alle Organe bilden sich</div></div>
+        <div class="vi"><div class="vt">Fötus</div><div class="vd">Ab 3. Monat – Zeit des Wachstums bis zur Geburt</div></div>
+        <div class="vi"><div class="vt">Nabelschnur</div><div class="vd">Verbindung Mutter–Kind: transportiert Nahrung und Sauerstoff</div></div>
+        <div class="vi"><div class="vt">Fruchtwasser</div><div class="vd">Schützende Flüssigkeit, in der der Fötus schwimmt</div></div>
+        <div class="vi"><div class="vt">Plazenta</div><div class="vd">Mutterkuchen: versorgt das Kind über die Nabelschnur</div></div>
+      </div>
+      <h3>Entwicklung Monat für Monat</h3>
+      <p><strong>Monat 1–2:</strong> Herz beginnt zu schlagen, Gehirn entwickelt sich, Arm- und Beinknospen entstehen.</p>
+      <p><strong>Monat 3:</strong> Fast alle Organe vorhanden – Embryo wird zum Fötus. Grösse ca. 5–8 cm.</p>
+      <p><strong>Monat 4–5:</strong> Fötus bewegt sich, schluckt, kann Geräusche wahrnehmen. Geschlecht erkennbar.</p>
+      <p><strong>Monat 6–7:</strong> Augen öffnen sich, Fötus reagiert auf Licht. Grösse ca. 35 cm.</p>
+      <p><strong>Monat 8–9:</strong> Fötus dreht sich kopfvoran. Alle Organe fertig. Gewicht 3–4 kg, Grösse ca. 50 cm.</p>
+      <h3>Die Schwangerschaft</h3>
+      <p>Eine Schwangerschaft dauert beim Menschen ungefähr <strong>38–40 Wochen</strong> (ca. 9 Monate). Sie kann mit einem Schwangerschaftstest nachgewiesen werden.</p>
+      <h3>Die Geburt</h3>
+      <p>Kurz vor der Geburt setzen die Wehen ein – die Gebärmuttermuskeln ziehen sich rhythmisch zusammen und drücken das Baby nach unten. Das Baby kommt in den meisten Fällen kopfvoran zur Welt. Die Hebamme begleitet die Mutter vor, während und nach der Geburt. Sobald das Kind da ist, wird die Nabelschnur durchtrennt.</p>
+    </div>
+    <div class="brow"><button class="btn btn-p" onclick="ctab('nl',2)">Zu den Übungen →</button></div>
+  </div>
+  <div id="nl-t1" style="display:none">
+    <div class="csec"><h2>Wichtige Begriffe – Kapitel D</h2>
+    <div class="vg">
+      <div class="vi"><div class="vt">Spermium</div><div class="vd">Männliche Samenzelle, beweglich, schwanzförmig</div></div>
+      <div class="vi"><div class="vt">Eizelle</div><div class="vd">Weibliche Keimzelle, grösste Zelle im menschlichen Körper</div></div>
+      <div class="vi"><div class="vt">Befruchtung</div><div class="vd">Verschmelzung von Spermium und Eizelle</div></div>
+      <div class="vi"><div class="vt">Zygote</div><div class="vd">Befruchtete Eizelle</div></div>
+      <div class="vi"><div class="vt">Embryo</div><div class="vd">Ungeborenes Kind bis Ende 3. Monat</div></div>
+      <div class="vi"><div class="vt">Fötus</div><div class="vd">Ungeborenes Kind ab 3. Monat</div></div>
+      <div class="vi"><div class="vt">Nabelschnur</div><div class="vd">Verbindung Mutter–Kind, transportiert Nährstoffe</div></div>
+      <div class="vi"><div class="vt">Fruchtwasser</div><div class="vd">Schützende Flüssigkeit im Mutterleib</div></div>
+      <div class="vi"><div class="vt">Plazenta</div><div class="vd">Mutterkuchen, versorgt das Kind</div></div>
+      <div class="vi"><div class="vt">Wehen</div><div class="vd">Geburtskontraktionen der Gebärmuster</div></div>
+      <div class="vi"><div class="vt">Hebamme</div><div class="vd">Fachperson, begleitet Mutter bei der Geburt</div></div>
+      <div class="vi"><div class="vt">Kaiserschnitt</div><div class="vd">Operativer Eingriff zur Entbindung</div></div>
+    </div></div>
+  </div>
+  <div id="nl-t2" style="display:none"><div id="ex-area-D"></div><div class="brow"><button class="btn btn-s btn-sm" onclick="ctab('nl',0)">← Zurück zum Lesen</button></div></div>
+</div>
+
+<!-- ══ EXERCISES ══════════════════════════════════════ -->
+<div class="page" id="page-ex">
+  <div class="ph"><h1>✏️ Alle Übungen</h1><p>Wähle ein Kapitel und übe so oft du möchtest. Jede Übung kann beliebig wiederholt werden.</p></div>
+  <div class="tabs" id="ex-main-tabs">
+    <div class="tab active" onclick="exTab(this,'A')">💙 Freundschaft</div>
+    <div class="tab" onclick="exTab(this,'B')">🌱 Pubertät</div>
+    <div class="tab" onclick="exTab(this,'C')">💜 Sexualität</div>
+    <div class="tab" onclick="exTab(this,'D')">🌟 Neues Leben</div>
+  </div>
+  <div id="ex-main-area"></div>
+</div>
+
+<!-- ══ LZK ════════════════════════════════════════════ -->
+<div class="page" id="page-lzk">
+  <div class="ph"><h1>📋 LZK-Vorbereitung</h1><p>Hake ab, was du bereits kannst. So siehst du, wo du noch üben musst.</p></div>
+  <div id="lzk-area"></div>
+</div>
+
+<!-- ══ PROGRESS ══════════════════════════════════════ -->
+<div class="page" id="page-prog">
+  <div class="ph"><h1>📊 Mein Fortschritt</h1><p>Übersicht über alle deine gelösten Übungen.</p></div>
+  <div id="prog-area"></div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════
+// EXERCISE DATA
+// ════════════════════════════════════════════════════════
+const EX = {
+A:[
+  {id:'A1',type:'mc',title:'Was ist Identität?',q:'Was versteht man unter persönlicher Identität?',
+   opts:['Die Schulgrösse','Wer du bist – deine Persönlichkeit und Einzigartigkeit','Dein Lieblingsessen','Die Haarfarbe'],cor:1,
+   exp:'Identität bedeutet, zu wissen, wer du bist – deine Stärken, Vorlieben und dein Wesen.'},
+  {id:'A2',type:'tf',title:'Klischee-Check',q:'"Knaben dürfen nicht weinen" – Stimmt dieses Klischee?',
+   ans:false,exp:'Das ist ein falsches Klischee! Alle Menschen haben Gefühle und dürfen weinen – egal welches Geschlecht.'},
+  {id:'A3',type:'fill',title:'Liebeskummer',q:'Liebeskummer entsteht durch ___ oder Zurückweisung. Bei der Telefonnummer ___ bekommst du Hilfe.',
+   blanks:['Trennung','147'],exp:'Liebeskummer ist sehr schmerzhaft – aber es gibt Hilfe! Telefon 147 ist kostenlos und anonym.'},
+  {id:'A4',type:'mc',title:'Verliebtsein',q:'Was beschreibt das Gefühl des Verliebtseins am besten?',
+   opts:['Man fühlt sich immer traurig','Man denkt oft an die Person und hat ein Kribbeln im Bauch','Man wird sofort krank','Man isst mehr als sonst'],cor:1,
+   exp:'Verliebtsein fühlt sich oft wie «Schmetterlinge im Bauch» an – ein schönes, kribbelndes Gefühl.'},
+  {id:'A5',type:'match',title:'Begriffe zuordnen',q:'Verbinde die Begriffe mit den richtigen Definitionen.',
+   pairs:[['Klischee','Vereinfachtes, oft falsches Bild einer Gruppe'],['Eifersucht','Angst, jemanden Wichtiges zu verlieren'],['Liebeskummer','Schmerz durch Trennung oder Zurückweisung'],['Freundschaft','Enge, vertrauensvolle Beziehung']],
+   exp:'Sehr gut! Diese Begriffe sind wichtig für das Verständnis von Gefühlen und Beziehungen.'},
+  {id:'A6',type:'tf',title:'Mädchen und Interessen',q:'"Alle Mädchen interessieren sich für Mode und Schmuck." – Stimmt das?',
+   ans:false,exp:'Klischees verallgemeinern – in Wirklichkeit ist jede Person individuell und hat eigene Interessen.'},
+  {id:'A7',type:'mc',title:'Freundschaft vs. Liebe',q:'Was unterscheidet romantische Liebe von einer engen Freundschaft typischerweise?',
+   opts:['Man verbringt mehr Zeit zusammen','Romantische Anziehung und körperliche Zuneigung kommen dazu','Man redet mehr miteinander','Es gibt mehr Streit'],cor:1,
+   exp:'Freundschaft und Liebe sind ähnlich – Liebe beinhaltet aber oft zusätzlich romantische und körperliche Anziehung.'},
+  {id:'A8',type:'fill',title:'Grundlagen der Liebe',q:'Die Grundlage von Sexualität ist das Bedürfnis nach ___, der Wunsch nach Körperkontakt und ___.',
+   blanks:['Nähe','Zärtlichkeit'],exp:'Körperliche Nähe und Zärtlichkeit sind wichtige Grundlagen von Sexualität und Liebe.'},
+  {id:'A9',type:'dnd',title:'Klischees sortieren',q:'Ziehe die Aussagen in die richtige Kategorie: falsches Klischee oder stimmt oft.',
+   cats:['Falsches Klischee','Stimmt oft'],
+   items:['Knaben weinen nicht','Mädchen können nicht Auto fahren','Manche Mädchen mögen Sport','Manche Knaben kochen gerne','Nur Frauen pflegen alte Menschen','Männer können Erzieher sein'],
+   correct:{'Falsches Klischee':['Knaben weinen nicht','Mädchen können nicht Auto fahren','Nur Frauen pflegen alte Menschen'],'Stimmt oft':['Manche Mädchen mögen Sport','Manche Knaben kochen gerne','Männer können Erzieher sein']},
+   exp:'Klischees sind oft falsch – jeder Mensch ist individuell!'},
+],
+B:[
+  {id:'B1',type:'mc',title:'Pubertät – Bedeutung',q:'Was bedeutet das lateinische Wort «pubertas»?',
+   opts:['Kind sein','Ausgewachsen / erwachsen sein','Glücklich sein','Schnell wachsen'],cor:1,
+   exp:'«Pubertas» bedeutet ausgewachsen sein, erwachsen sein, geschlechtsreif sein.'},
+  {id:'B2',type:'match',title:'Hormone zuordnen',q:'Welches Hormon gehört wozu?',
+   pairs:[['Östrogen','Weibliches Geschlechtshormon'],['Testosteron','Männliches Geschlechtshormon'],['Hormone','Botenstoffe des Körpers'],['Blut','Transportiert die Hormone']],
+   exp:'Hormone sind chemische Botenstoffe, die im Blut transportiert werden und viele Körperfunktionen steuern.'},
+  {id:'B3',type:'dnd',title:'Körperveränderungen sortieren',q:'Ziehe die Veränderungen in die richtige Kategorie.',
+   cats:['Mädchen','Jungen','Beide Geschlechter'],
+   items:['Brüste wachsen','Stimmbruch','Akne','Menstruation','Bartwuchs','Gefühlsschwankungen','Körperbehaarung','Wachstumsschub'],
+   correct:{'Mädchen':['Brüste wachsen','Menstruation'],'Jungen':['Stimmbruch','Bartwuchs'],'Beide Geschlechter':['Akne','Gefühlsschwankungen','Körperbehaarung','Wachstumsschub']},
+   exp:'Einige Veränderungen betreffen beide Geschlechter, andere nur eines.'},
+  {id:'B4',type:'tf',title:'Hormone & Stimmungen',q:'Die Stimmungsschwankungen in der Pubertät kommen von der erhöhten Aktivität der Sexualhormone.',
+   ans:true,exp:'Ja! Die erhöhte Hormonaktivität ist der Hauptgrund für die «Achterbahn der Gefühle» in der Pubertät.'},
+  {id:'B5',type:'fill',title:'Weibliche Anatomie',q:'Die Eizellen befinden sich in den ___. Beim ___ verlässt eine reife Eizelle den Eierstock.',
+   blanks:['Eierstöcken','Eisprung'],exp:'Die Eierstöcke produzieren Eizellen und das Hormon Östrogen.'},
+  {id:'B6',type:'mc',title:'Menstruation',q:'Wie lange dauert die Menstruation ungefähr?',
+   opts:['1 Tag','3–7 Tage','2 Wochen','Genau 1 Monat'],cor:1,
+   exp:'Die Periode dauert üblicherweise 3 bis 7 Tage. Der ganze Zyklus dauert 21–35 Tage.'},
+  {id:'B7',type:'mc',title:'Spermienproduktion',q:'Wo werden Spermien produziert?',
+   opts:['In der Prostata','In den Hoden','Im Samenleiter','Im Penis'],cor:1,
+   exp:'Die Hoden produzieren täglich viele Millionen Spermien und das Hormon Testosteron.'},
+  {id:'B8',type:'fill',title:'Der Zyklus',q:'Ein weiblicher Zyklus dauert üblicherweise zwischen ___ und ___ Tagen.',
+   blanks:['21','35'],exp:'Der Zyklus ist von Frau zu Frau und von Monat zu Monat verschieden.'},
+  {id:'B9',type:'tf',title:'Hygiene',q:'In der Pubertät reicht es, sich einmal pro Woche zu duschen.',
+   ans:false,exp:'In der Pubertät sollte man täglich duschen oder waschen, da die Schweißdrüsen viel aktiver werden.'},
+  {id:'B10',type:'mc',title:'Erste Ejakulation',q:'Wann findet der erste Samenerguss (Pollution) bei Jungen typischerweise statt?',
+   opts:['Erst mit 18 Jahren','In der Kindheit','In der Pubertät, oft nachts im Schlaf','Nach dem ersten Kuss'],cor:2,
+   exp:'Der erste Samenerguss heisst «Pollution» und findet meist im Schlaf statt – das ist völlig normal.'},
+  {id:'B11',type:'match',title:'Organe benennen',q:'Ordne die weiblichen Organe ihren Funktionen zu.',
+   pairs:[['Eierstöcke','Produzieren Eizellen und Östrogen'],['Eileiter','Verbindet Eierstock mit Gebärmutter'],['Gebärmutter','Hohlorgan, in dem das Kind wächst'],['Vagina','Verbindet Gebärmutter mit dem Körperaußen']],
+   exp:'Diese Organe sind wichtig für Fortpflanzung und Sexualität.'},
+],
+C:[
+  {id:'C1',type:'mc',title:'Was ist Sexualität?',q:'Was ist die Grundlage von Sexualität?',
+   opts:['Nur Geschlechtsverkehr','Bedürfnis nach Nähe, Körperkontakt, Zärtlichkeit und Vertrauen','Immer eine feste Beziehung','Nur körperliche Anziehung'],cor:1,
+   exp:'Sexualität ist viel mehr als Geschlechtsverkehr – sie beginnt mit dem Bedürfnis nach Nähe.'},
+  {id:'C2',type:'tf',title:'Grenzen respektieren',q:'Wenn jemand einmal «Ja» gesagt hat, darf er/sie danach nicht mehr Nein sagen.',
+   ans:false,exp:'Jeder Mensch darf jederzeit Nein sagen – auch wenn er/sie vorher Ja gesagt hat. Ein Nein muss immer sofort respektiert werden!'},
+  {id:'C3',type:'match',title:'Verhütungsmittel',q:'Ordne die Verhütungsmittel den Beschreibungen zu.',
+   pairs:[['Kondom','Schützt auch vor sexuell übertragbaren Krankheiten'],['Anti-Baby-Pille','Enthält Hormone, verhindert Eisprung'],['Kupferspirale','Langzeitverhütung bis 10 Jahre, hormonfrei'],['Temperatur-Methode','Natürlich, fruchtbare Tage bestimmen']],
+   exp:'Jedes Verhütungsmittel hat Vor- und Nachteile – das Kondom ist das einzige mit Doppelschutz.'},
+  {id:'C4',type:'mc',title:'Kondom-Vorteil',q:'Was ist der besondere Vorteil des Kondoms gegenüber anderen Verhütungsmitteln?',
+   opts:['Es ist am günstigsten','Es schützt auch vor sexuell übertragbaren Krankheiten (STI)','Es muss täglich eingenommen werden','Es braucht keinen Arzt'],cor:1,
+   exp:'Das Kondom ist das einzige Verhütungsmittel, das gleichzeitig vor Schwangerschaft UND vor STI schützt.'},
+  {id:'C5',type:'fill',title:'Erogene Zonen',q:'Körperstellen, die besonders empfindlich auf Berührungen reagieren, nennt man ___ Zonen.',
+   blanks:['erogene'],exp:'Erogene Zonen erzeugen angenehme, erotische Gefühle bei Berührung.'},
+  {id:'C6',type:'tf',title:'Kondom & STI',q:'Das Kondom ist das einzige Verhütungsmittel, das auch vor sexuell übertragbaren Krankheiten schützt.',
+   ans:true,exp:'Richtig! Alle anderen Methoden schützen nur vor Schwangerschaft, nicht vor Infektionen.'},
+  {id:'C7',type:'mc',title:'Petting',q:'Was bezeichnet der Begriff «Petting»?',
+   opts:['Haustiere streicheln','Gegenseitiges Streicheln ohne Geschlechtsverkehr','Eine spezielle Küssart','Nur Händchenhalten'],cor:1,
+   exp:'Petting ist gegenseitiges Streicheln, Küssen und Liebkosen ohne Geschlechtsverkehr.'},
+  {id:'C8',type:'fill',title:'Selbstbestimmung',q:'Wo, wie und von wem du dich berühren lässt, entscheidest du ___.',
+   blanks:['allein'],exp:'Körperliche Selbstbestimmung ist ein Grundrecht jedes Menschen!'},
+  {id:'C9',type:'dnd',title:'Verhütung sortieren',q:'Sortiere die Verhütungsmethoden: schützt vor STI / schützt nicht vor STI.',
+   cats:['Schützt vor STI','Schützt NICHT vor STI'],
+   items:['Kondom','Anti-Baby-Pille','Kupferspirale','Diaphragma','Temperatur-Methode'],
+   correct:{'Schützt vor STI':['Kondom'],'Schützt NICHT vor STI':['Anti-Baby-Pille','Kupferspirale','Diaphragma','Temperatur-Methode']},
+   exp:'Nur das Kondom schützt auch vor sexuell übertragbaren Infektionen!'},
+],
+D:[
+  {id:'D1',type:'mc',title:'Befruchtung',q:'Was passiert genau bei der Befruchtung?',
+   opts:['Mehrere Spermien verschmelzen gleichzeitig mit der Eizelle','Genau ein Spermium verschmilzt mit der Eizelle','Die Eizelle teilt sich ganz alleine','Das Spermium zerstört die Eizelle'],cor:1,
+   exp:'Obwohl Millionen Spermien auf die Eizelle treffen, kann nur genau eines in sie eindringen.'},
+  {id:'D2',type:'tf',title:'Schwangerschaftsdauer',q:'Eine Schwangerschaft dauert beim Menschen ungefähr 9 Monate (38–40 Wochen).',
+   ans:true,exp:'Richtig! Eine menschliche Schwangerschaft dauert ungefähr 38–40 Wochen.'},
+  {id:'D3',type:'fill',title:'Entwicklungsphasen',q:'Die befruchtete Eizelle heisst zuerst ___, dann entwickelt sie sich zum ___ und schliesslich zum Fötus.',
+   blanks:['Zygote','Embryo'],exp:'Zygote → Embryo → Fötus – so verläuft die Entwicklung im Mutterleib.'},
+  {id:'D4',type:'match',title:'Schwangerschaftsbegriffe',q:'Ordne die Begriffe den Definitionen zu.',
+   pairs:[['Nabelschnur','Verbindet Mutter und Kind, transportiert Nährstoffe'],['Fruchtwasser','Schützende Flüssigkeit um den Fötus'],['Plazenta','Mutterkuchen – versorgt das Kind'],['Fötus','Ungeborenes Kind ab dem 3. Monat']],
+   exp:'Diese Begriffe sind zentral für das Verständnis der Schwangerschaft.'},
+  {id:'D5',type:'mc',title:'Spermien Anzahl',q:'Wie viele Spermien verlassen den Körper bei einem Samenerguss?',
+   opts:['Ungefähr 100','Ungefähr 1000','Viele Millionen','Genau eine'],cor:2,
+   exp:'Bei einem Samenerguss verlassen Hunderte von Millionen Spermien den Körper – aber nur eines kann die Eizelle befruchten.'},
+  {id:'D6',type:'tf',title:'Geburtsposition',q:'Das Baby kommt bei einer normalen Geburt meistens kopfvoran zur Welt.',
+   ans:true,exp:'In den letzten Wochen vor der Geburt dreht sich das Baby mit dem Kopf nach unten – bereit für die Geburt.'},
+  {id:'D7',type:'fill',title:'Die Geburt',q:'Kurz vor der Geburt setzen die ___ ein. Die Fachperson, die die Mutter begleitet, heisst ___.',
+   blanks:['Wehen','Hebamme'],exp:'Wehen sind die rhythmischen Kontraktionen der Gebärmutter, die das Baby nach draußen drücken.'},
+  {id:'D8',type:'mc',title:'Grösse der Eizelle',q:'Wie gross ist eine menschliche Eizelle?',
+   opts:['Etwa so gross wie ein Kirschkern','Kleiner als der Punkt am Satzende, aber mit blossem Auge gerade noch sichtbar','Gross wie ein Stecknadelkopf','Mit blossem Auge gut sichtbar'],cor:1,
+   exp:'Die Eizelle ist die grösste Zelle im menschlichen Körper – und trotzdem winzig klein!'},
+  {id:'D9',type:'dnd',title:'Entwicklung einordnen',q:'Ordne die Ereignisse der richtigen Phase zu.',
+   cats:['1. Trimester (Monat 1–3)','2. Trimester (Monat 4–6)','3. Trimester (Monat 7–9)'],
+   items:['Herz beginnt zu schlagen','Embryo wird zum Fötus','Fötus dreht sich kopfvoran','Geschlecht erkennbar','Augen öffnen sich','Alle Organe fertig'],
+   correct:{'1. Trimester (Monat 1–3)':['Herz beginnt zu schlagen','Embryo wird zum Fötus'],'2. Trimester (Monat 4–6)':['Geschlecht erkennbar','Augen öffnen sich'],'3. Trimester (Monat 7–9)':['Fötus dreht sich kopfvoran','Alle Organe fertig']},
+   exp:'Die Schwangerschaft verläuft in drei Trimenons mit je typischen Entwicklungsschritten.'},
+]};
+
+const LZK_DATA = {
+  A:['Ich kann erklären, was Identität bedeutet.','Ich kann 3 typische Klischees nennen und erklären, warum sie oft falsch sind.','Ich kann den Unterschied zwischen Freundschaft und Liebe beschreiben.','Ich kann erklären, was Liebeskummer ist und welche Tipps helfen.','Ich weiss, dass jeder selbst entscheiden darf, wie weit er geht.','Ich kann erklären, was Verliebtsein bedeutet.'],
+  B:['Ich kann erklären, was Pubertät bedeutet und wann sie beginnt.','Ich kann die Funktion von Östrogen und Testosteron erklären.','Ich kann mindestens 3 körperliche Veränderungen bei Mädchen nennen.','Ich kann mindestens 3 körperliche Veränderungen bei Jungen nennen.','Ich kann die weiblichen Geschlechtsorgane benennen (Eierstöcke, Eileiter, Gebärmutter, Vagina, Klitoris).','Ich kann die männlichen Geschlechtsorgane benennen (Hoden, Samenleiter, Prostata, Penis).','Ich kann den Zyklus erklären (Eisprung → Menstruation, 21–35 Tage).','Ich kann erklären, warum Körperhygiene in der Pubertät wichtig ist.'],
+  C:['Ich kann erklären, dass Sexualität mehr als Geschlechtsverkehr ist.','Ich kann den Begriff «erogene Zonen» erklären.','Ich weiss, dass jeder das Recht hat, jederzeit Nein zu sagen.','Ich kann mindestens 3 Verhütungsmethoden mit Vor- und Nachteilen nennen.','Ich kann erklären, warum das Kondom besonders wichtig ist (Doppelschutz).','Ich weiss, was STI sind und wie man sich schützt.'],
+  D:['Ich kann erklären, wie die Befruchtung stattfindet.','Ich kann den Unterschied zwischen Zygote, Embryo und Fötus erklären.','Ich kann die Aufgabe von Nabelschnur, Fruchtwasser und Plazenta erklären.','Ich kann die drei Trimester der Schwangerschaft beschreiben.','Ich kann erklären, wie eine Geburt abläuft (Wehen, Geburtsposition, Hebamme).','Ich kann sagen, wie lange eine menschliche Schwangerschaft dauert.']
+};
+
+// ════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════
+let exStates = {}; // id -> {answered, correct, attempts}
+let lzkChecked = {};
+let exMainTopic = 'A';
+
+// ════════════════════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════════════════════
+const PAGE_TO_SIDEBAR = {home:'si-home',fa:'si-fa',pub:'si-pub',sex:'si-sex',nl:'si-nl',ex:'si-ex',lzk:'si-lzk',prog:'si-prog'};
+const PAGE_TO_NAVTAB = {home:0,ex:1,lzk:2,prog:3};
+
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  const el = document.getElementById('page-' + id);
+  if (el) el.classList.add('on');
+
+  document.querySelectorAll('.sitem').forEach(s => s.classList.remove('active'));
+  const si = document.getElementById(PAGE_TO_SIDEBAR[id]);
+  if (si) si.classList.add('active');
+
+  document.querySelectorAll('.ntab').forEach((t, i) => t.classList.toggle('active', i === (PAGE_TO_NAVTAB[id] ?? -1)));
+
+  if (id === 'home') renderHomeProg();
+  if (id === 'ex') renderExMain(exMainTopic);
+  if (id === 'lzk') renderLZK();
+  if (id === 'prog') renderProg();
+  updateSProg();
+  closeSidebarIfMobile();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function closeSidebarIfMobile() {
+  if (window.innerWidth <= 700) document.getElementById('sidebar').classList.remove('open');
+}
+
+// ════════════════════════════════════════════════════════
+// CONTENT TABS
+// ════════════════════════════════════════════════════════
+function ctab(prefix, n) {
+  const tabsEl = document.getElementById('tabs-' + prefix);
+  if (!tabsEl) return;
+  tabsEl.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === n));
+  [0, 1, 2].forEach(i => {
+    const el = document.getElementById(prefix + '-t' + i);
+    if (el) el.style.display = i === n ? 'block' : 'none';
+  });
+  const topicMap = {fa:'A', pub:'B', sex:'C', nl:'D'};
+  if (n === 2 && topicMap[prefix]) {
+    const area = document.getElementById('ex-area-' + topicMap[prefix]);
+    if (area && area.children.length === 0) renderExIn(topicMap[prefix], area);
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// EXERCISE RENDERING
+// ════════════════════════════════════════════════════════
+function exTab(el, topic) {
+  document.querySelectorAll('#ex-main-tabs .tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  exMainTopic = topic;
+  renderExMain(topic);
+}
+
+function renderExMain(topic) {
+  const area = document.getElementById('ex-main-area');
+  if (!area) return;
+  area.innerHTML = '';
+  renderExIn(topic, area);
+}
+
+function renderExIn(topic, container) {
+  container.innerHTML = '';
+  EX[topic].forEach((ex, idx) => container.appendChild(buildEx(ex, idx + 1)));
+}
+
+function buildEx(ex, num) {
+  const d = document.createElement('div');
+  d.className = 'exc'; d.id = 'ec-' + ex.id;
+  const typeC = {mc:'#3b5fa0', tf:'#2a7c6f', fill:'#b07b1a', match:'#7c4dab', dnd:'#c0543a'};
+  const typeN = {mc:'Multiple Choice', tf:'Wahr / Falsch', fill:'Lückentext', match:'Zuordnung', dnd:'Drag & Drop'};
+  d.innerHTML = `
+    <div class="exh">
+      <span class="exbadge" style="background:${typeC[ex.type]}22;color:${typeC[ex.type]}">${typeN[ex.type]}</span>
+      <h3>${ex.title}</h3>
+      <span class="exnum">Übung ${num}</span>
+    </div>
+    <div class="exq">${ex.q}</div>
+    <div id="eb-${ex.id}"></div>
+    <div id="ef-${ex.id}"></div>
+    <div id="ea-${ex.id}" class="brow"></div>`;
+  const body = d.querySelector('#eb-' + ex.id);
+  const acts = d.querySelector('#ea-' + ex.id);
+  if (ex.type === 'mc') mkMC(ex, body, acts);
+  else if (ex.type === 'tf') mkTF(ex, body, acts);
+  else if (ex.type === 'fill') mkFill(ex, body, acts);
+  else if (ex.type === 'match') mkMatch(ex, body, acts);
+  else if (ex.type === 'dnd') mkDnD(ex, body, acts);
+  return d;
+}
+
+// ── MC ──────────────────────────────────────────────────
+function mkMC(ex, body, acts) {
+  const wrap = document.createElement('div'); wrap.className = 'mcos';
+  ex.opts.forEach((o, i) => {
+    const el = document.createElement('div'); el.className = 'mco'; el.dataset.i = i;
+    el.innerHTML = `<span class="olet">${'ABCD'[i]}</span>${o}`;
+    el.onclick = () => { wrap.querySelectorAll('.mco').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); };
+    wrap.appendChild(el);
+  });
+  body.appendChild(wrap);
+  addCheckBtn(acts, () => {
+    const sel = wrap.querySelector('.sel');
+    if (!sel) { notif('Bitte eine Antwort wählen!'); return; }
+    const idx = +sel.dataset.i, ok = idx === ex.cor;
+    wrap.querySelectorAll('.mco').forEach((o, i) => {
+      o.onclick = null;
+      if (i === ex.cor) o.classList.add('ok');
+      else if (i === idx && !ok) o.classList.add('bad');
+    });
+    showFB(ex, ok); addRetry(ex, acts); record(ex.id, ok);
+  });
+}
+
+// ── TF ──────────────────────────────────────────────────
+function mkTF(ex, body, acts) {
+  const row = document.createElement('div'); row.className = 'tfrow';
+  ['✅ Richtig', '❌ Falsch'].forEach((lbl, i) => {
+    const b = document.createElement('div'); b.className = 'tfb'; b.textContent = lbl; b.dataset.v = i === 0;
+    b.onclick = () => { row.querySelectorAll('.tfb').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); };
+    row.appendChild(b);
+  });
+  body.appendChild(row);
+  addCheckBtn(acts, () => {
+    const sel = row.querySelector('.sel');
+    if (!sel) { notif('Bitte Richtig oder Falsch wählen!'); return; }
+    const ans = sel.dataset.v === 'true', ok = ans === ex.ans;
+    row.querySelectorAll('.tfb').forEach((b, i) => {
+      b.onclick = null;
+      const isRight = (i === 0) === ex.ans;
+      if (isRight) b.classList.add('ok');
+      else if (b.classList.contains('sel') && !ok) b.classList.add('bad');
+    });
+    showFB(ex, ok); addRetry(ex, acts); record(ex.id, ok);
+  });
+}
+
+// ── FILL ─────────────────────────────────────────────────
+function mkFill(ex, body, acts) {
+  const p = document.createElement('div'); p.className = 'fill-t';
+  let cnt = 0;
+  p.innerHTML = ex.q.replace(/___/g, () => {
+    const i = cnt++;
+    return `<input class="binp" id="bi-${ex.id}-${i}" placeholder="?" style="width:${Math.max(80, ex.blanks[i].length * 11 + 22)}px">`;
+  });
+  body.appendChild(p);
+  addCheckBtn(acts, () => {
+    let allOk = true;
+    ex.blanks.forEach((ans, i) => {
+      const inp = document.getElementById(`bi-${ex.id}-${i}`); if (!inp) return;
+      const ok = inp.value.trim().toLowerCase() === ans.toLowerCase();
+      inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
+      inp.readOnly = true; if (!ok) allOk = false;
+    });
+    showFB(ex, allOk); addRetry(ex, acts); record(ex.id, allOk);
+  });
+}
+
+// ── MATCH ────────────────────────────────────────────────
+function mkMatch(ex, body, acts) {
+  const wrap = document.createElement('div'); wrap.className = 'match-wrap';
+  const lc = document.createElement('div'); const rc = document.createElement('div');
+  const shuffled = [...ex.pairs].sort(() => Math.random() - .5);
+  let selL = null, selR = null; const matched = {};
+
+  ex.pairs.forEach(([l]) => {
+    const el = document.createElement('div'); el.className = 'mi'; el.textContent = l; el.dataset.l = l;
+    el.onclick = () => {
+      if (matched[l]) return;
+      lc.querySelectorAll('.mi:not(.done)').forEach(e => e.classList.remove('sel'));
+      el.classList.add('sel'); selL = l; if (selR) tryM();
+    };
+    lc.appendChild(el);
+  });
+  shuffled.forEach(([, r]) => {
+    const el = document.createElement('div'); el.className = 'mi'; el.textContent = r; el.dataset.r = r;
+    el.onclick = () => {
+      if (Object.values(matched).includes(r)) return;
+      rc.querySelectorAll('.mi:not(.done)').forEach(e => e.classList.remove('sel'));
+      el.classList.add('sel'); selR = r; if (selL) tryM();
+    };
+    rc.appendChild(el);
+  });
+
+  function tryM() {
+    const cr = ex.pairs.find(([l]) => l === selL)?.[1];
+    if (cr === selR) {
+      matched[selL] = selR;
+      lc.querySelectorAll('.mi').forEach(e => { if (e.dataset.l === selL) { e.classList.remove('sel'); e.classList.add('done'); } });
+      rc.querySelectorAll('.mi').forEach(e => { if (e.dataset.r === selR) { e.classList.remove('sel'); e.classList.add('done'); } });
+    } else {
+      // shake wrong
+      lc.querySelectorAll('.mi.sel').forEach(e => { e.classList.add('wrong'); setTimeout(() => e.classList.remove('wrong','sel'), 600); });
+      rc.querySelectorAll('.mi.sel').forEach(e => { e.classList.add('wrong'); setTimeout(() => e.classList.remove('wrong','sel'), 600); });
+    }
+    selL = null; selR = null;
+    if (Object.keys(matched).length === ex.pairs.length) {
+      showFB(ex, true); addRetry(ex, acts); record(ex.id, true);
+    }
+  }
+  wrap.appendChild(lc); wrap.appendChild(rc); body.appendChild(wrap);
+}
+
+// ── DND ──────────────────────────────────────────────────
+function mkDnD(ex, body, acts) {
+  const srcLbl = document.createElement('div'); srcLbl.className = 'dzlbl'; srcLbl.textContent = 'Zum Zuordnen (ziehen):';
+  const src = document.createElement('div'); src.className = 'dz'; src.dataset.cat = '__src';
+  src.addEventListener('dragover', e => e.preventDefault());
+  src.addEventListener('drop', e => { e.preventDefault(); const c = document.getElementById('dc-' + ex.id + '-' + e.dataTransfer.getData('text')); if (c) src.appendChild(c); });
+
+  const items = [...ex.items].sort(() => Math.random() - .5);
+  items.forEach(item => {
+    const c = document.createElement('div'); c.className = 'dchip';
+    c.id = 'dc-' + ex.id + '-' + item; c.textContent = item; c.draggable = true;
+    c.addEventListener('dragstart', e => e.dataTransfer.setData('text', item));
+    src.appendChild(c);
+  });
+  body.appendChild(srcLbl); body.appendChild(src);
+
+  ex.cats.forEach(cat => {
+    const lbl = document.createElement('div'); lbl.className = 'dzlbl'; lbl.textContent = cat + ':';
+    const zone = document.createElement('div'); zone.className = 'dz'; zone.dataset.cat = cat;
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault(); zone.classList.remove('over');
+      const c = document.getElementById('dc-' + ex.id + '-' + e.dataTransfer.getData('text')); if (c) zone.appendChild(c);
+    });
+    body.appendChild(lbl); body.appendChild(zone);
+  });
+
+  addCheckBtn(acts, () => {
+    let ok = 0;
+    ex.cats.forEach(cat => {
+      const zone = body.querySelector('[data-cat="' + cat + '"]'); if (!zone) return;
+      zone.querySelectorAll('.dchip').forEach(c => {
+        const right = ex.correct[cat]?.includes(c.textContent);
+        c.style.background = right ? 'var(--c1l)' : 'var(--c3l)';
+        c.style.borderColor = right ? 'var(--c1m)' : 'var(--c3m)';
+        c.style.color = right ? 'var(--c1)' : 'var(--c3)';
+        c.draggable = false; if (right) ok++;
+      });
+    });
+    const allOk = ok === ex.items.length;
+    showFB(ex, allOk); addRetry(ex, acts); record(ex.id, allOk);
+  });
+}
+
+// ── HELPERS ──────────────────────────────────────────────
+function addCheckBtn(acts, fn) {
+  const b = document.createElement('button'); b.className = 'btn btn-p btn-sm'; b.textContent = 'Antwort prüfen ✓';
+  b.onclick = () => { fn(); b.style.display = 'none'; };
+  acts.appendChild(b);
+}
+
+function addRetry(ex, acts) {
+  const b = document.createElement('button'); b.className = 'btn btn-s btn-sm'; b.textContent = '↻ Nochmal versuchen';
+  b.onclick = () => {
+    const card = document.getElementById('ec-' + ex.id);
+    if (card) {
+      const num = parseInt(card.querySelector('.exnum')?.textContent?.replace('Übung ','')) || 1;
+      card.replaceWith(buildEx(ex, num));
+    }
+  };
+  acts.appendChild(b);
+}
+
+function showFB(ex, ok) {
+  const el = document.getElementById('ef-' + ex.id); if (!el) return;
+  el.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}">${ok ? '✅ Richtig! ' : '❌ Nicht ganz richtig. '}${ex.exp}</div>`;
+}
+
+function record(exId, ok) {
+  if (!exStates[exId]) exStates[exId] = {attempts: 0, correct: false, answered: false};
+  exStates[exId].attempts++;
+  exStates[exId].answered = true;
+  if (ok) exStates[exId].correct = true;
+  updateSProg();
+  renderHomeProg(); // live update
+}
+
+// ════════════════════════════════════════════════════════
+// SIDEBAR PROGRESS
+// ════════════════════════════════════════════════════════
+function updateSProg() {
+  ['A','B','C','D'].forEach(t => {
+    const exs = EX[t];
+    const done = exs.filter(e => exStates[e.id]?.answered).length;
+    const ok = exs.filter(e => exStates[e.id]?.correct).length;
+    const el = document.getElementById('sp-' + t);
+    if (!el) return;
+    el.textContent = done + '/' + exs.length;
+    el.className = 'sprog' + (done === exs.length ? ' done' : '');
+  });
+}
+
+// ════════════════════════════════════════════════════════
+// HOME PROGRESS
+// ════════════════════════════════════════════════════════
+function renderHomeProg() {
+  const c = document.getElementById('home-prog-area'); if (!c) return;
+  const all = Object.values(EX).flat();
+  const done = all.filter(e => exStates[e.id]?.answered).length;
+  const ok = all.filter(e => exStates[e.id]?.correct).length;
+  if (done === 0) {
+    c.innerHTML = '<p style="font-size:.87rem;color:var(--text2)">Löse Übungen, um deinen Fortschritt zu sehen.</p>';
+    return;
+  }
+  const pct = Math.round(done / all.length * 100);
+  const okPct = Math.round(ok / done * 100);
+  c.innerHTML = `
+    <div class="g4" style="margin-bottom:1rem">
+      <div class="dstat"><div class="bn">${done}</div><div class="dl">Erledigt</div></div>
+      <div class="dstat"><div class="bn" style="color:var(--c1)">${ok}</div><div class="dl">Richtig</div></div>
+      <div class="dstat"><div class="bn" style="color:var(--c3)">${done-ok}</div><div class="dl">Zu verbessern</div></div>
+      <div class="dstat"><div class="bn">${all.length - done}</div><div class="dl">Noch offen</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:3px">
+      <span>Gesamtfortschritt</span><span style="font-weight:700;color:var(--c1)">${pct}%</span>
+    </div>
+    <div class="pbar-w"><div class="pbar" style="width:${pct}%"></div></div>`;
+}
+
+// ════════════════════════════════════════════════════════
+// LZK
+// ════════════════════════════════════════════════════════
+function renderLZK() {
+  const area = document.getElementById('lzk-area'); if (!area) return;
+  area.innerHTML = '';
+  const tn = {A:'💙 Freundschaft & Liebe', B:'🌱 Pubertät', C:'💜 Sexualität', D:'🌟 Neues Leben'};
+  Object.entries(LZK_DATA).forEach(([t, goals]) => {
+    const done = goals.filter((_, i) => lzkChecked[t + '-' + i]).length;
+    const card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = `<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+      <h2 style="margin:0">${tn[t]}</h2>
+      <span style="font-size:.78rem;background:var(--c1l);color:var(--c1);padding:3px 9px;border-radius:20px;font-weight:700;margin-left:auto">${done}/${goals.length}</span>
+    </div>`;
+    goals.forEach((g, i) => {
+      const k = t + '-' + i, on = lzkChecked[k];
+      const row = document.createElement('div'); row.className = 'lzrow';
+      row.innerHTML = `<div class="lzck ${on ? 'on' : ''}" id="lzc-${k}" onclick="toggleLZK('${k}')">${on ? '✓' : ''}</div>
+        <div class="lztxt">${g}</div>`;
+      card.appendChild(row);
+    });
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-p btn-sm'; btn.style.marginTop = '.85rem';
+    btn.textContent = 'Übungen zu diesem Kapitel starten →';
+    btn.onclick = () => { exMainTopic = t; goPage('ex'); };
+    card.appendChild(btn);
+    area.appendChild(card);
+  });
+}
+
+function toggleLZK(k) {
+  lzkChecked[k] = !lzkChecked[k];
+  const el = document.getElementById('lzc-' + k); if (!el) return;
+  el.classList.toggle('on', lzkChecked[k]);
+  el.textContent = lzkChecked[k] ? '✓' : '';
+}
+
+// ════════════════════════════════════════════════════════
+// PROGRESS PAGE
+// ════════════════════════════════════════════════════════
+function renderProg() {
+  const c = document.getElementById('prog-area'); if (!c) return;
+  const all = Object.values(EX).flat();
+  const done = all.filter(e => exStates[e.id]?.answered).length;
+  const ok = all.filter(e => exStates[e.id]?.correct).length;
+
+  c.innerHTML = `<div class="g4" style="margin-bottom:1.25rem">
+    <div class="dstat"><div class="bn">${done}</div><div class="dl">Erledigte Übungen</div></div>
+    <div class="dstat"><div class="bn" style="color:var(--c1)">${ok}</div><div class="dl">Richtig beantwortet</div></div>
+    <div class="dstat"><div class="bn" style="color:var(--c3)">${done - ok}</div><div class="dl">Zu verbessern</div></div>
+    <div class="dstat"><div class="bn">${all.length}</div><div class="dl">Übungen total</div></div>
+  </div>`;
+
+  if (done === 0) {
+    c.innerHTML += '<div class="card"><p style="color:var(--text2);font-size:.88rem">Du hast noch keine Übungen gelöst. Geh zu «Übungen» und fang an!</p></div>';
+    return;
+  }
+
+  const tn = {A:'💙 Freundschaft', B:'🌱 Pubertät', C:'💜 Sexualität', D:'🌟 Neues Leben'};
+  const topicCard = document.createElement('div'); topicCard.className = 'card';
+  topicCard.innerHTML = '<h2>Fortschritt nach Kapitel</h2>';
+  Object.entries(EX).forEach(([t, exs]) => {
+    const d = exs.filter(e => exStates[e.id]?.answered).length;
+    const o = exs.filter(e => exStates[e.id]?.correct).length;
+    const pct = Math.round(d / exs.length * 100);
+    topicCard.innerHTML += `<div style="margin-bottom:.85rem">
+      <div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:3px">
+        <span>${tn[t]}</span>
+        <span style="color:var(--text2)">${d}/${exs.length} erledigt · ${o} richtig</span>
+      </div>
+      <div class="pbar-w"><div class="pbar" style="width:${pct}%"></div></div>
+    </div>`;
+  });
+  c.appendChild(topicCard);
+
+  // Table of all answered
+  const answered = all.filter(e => exStates[e.id]?.answered);
+  if (answered.length > 0) {
+    const detailCard = document.createElement('div'); detailCard.className = 'card';
+    detailCard.innerHTML = '<h2>Alle gelösten Übungen</h2>';
+    const tbl = document.createElement('table'); tbl.className = 'ptbl';
+    tbl.innerHTML = '<thead><tr><th>Kapitel</th><th>Übung</th><th>Ergebnis</th><th>Versuche</th></tr></thead>';
+    const tbody = document.createElement('tbody');
+    answered.forEach(ex => {
+      const s = exStates[ex.id];
+      const capLabel = {A:'💙 Freundschaft', B:'🌱 Pubertät', C:'💜 Sexualität', D:'🌟 Neues Leben'};
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${capLabel[ex.id[0]]||''}</td>
+        <td>${ex.title}</td>
+        <td>${s.correct ? '<span style="color:var(--c1);font-weight:600">✅ Richtig</span>' : '<span style="color:var(--c3);font-weight:600">❌ Falsch</span>'}</td>
+        <td style="color:var(--text2)">${s.attempts}×</td>`;
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody); detailCard.appendChild(tbl);
+    c.appendChild(detailCard);
+  }
+}
+
+// ════════════════════════════════════════════════════════
+// UTILS
+// ════════════════════════════════════════════════════════
+function notif(msg) {
+  const n = document.createElement('div'); n.className = 'notif'; n.textContent = msg;
+  document.body.appendChild(n); setTimeout(() => n.remove(), 2800);
+}
+
+// Init
+updateSProg();
+</script>
+</body>
+</html>
